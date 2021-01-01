@@ -1,25 +1,89 @@
-# Quick Start! 
+# Quick Start
 
-* [Quick Start](Home)
+Here's how to get up and running with Pilgrim in two minutes. There are three steps. 
 
-# Main Track
+## Bootstrap 
 
-Get familiar with Pilgrim.
+(Optionally) bootstrap the default assembly type when the app launches, for example in main.swift: 
 
-* [Types of Injections](Types-of-Injections) 
-* [What can be Injected](What-can-be-Injected) 
-* [Auto Injection](Auto Injection Property Wrapper)
-* [[Scopes]] 
+```swift
+class MyApplication: UIApplication {
 
-# Advanced Topics
+    override init() {
+        AssemblyHolder.defaultAssemblyType = QuestAssembly.self
+    }
+    
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, "MyApplication", "MyAppDelegate")
+```
+This step allows using the `Assembled` property wrapper (step 3) without explicitly specifying an assembly type. 
 
-Become a Pilgrim expert. 
+## Define Assemblies 
 
-* [[Modularizing Assemblies]] 
-* [[Integration Testing]]
+An assembly (also known as the [composition root](https://freecontent.manning.com/dependency-injection-in-net-2nd-edition-understanding-the-composition-root/)) is where we declare the key actors within an application architecture, their lifecycles and how they interact in order to fulfil their roles. 
 
-# Under the Hood
+```swift
+class QuestAssembly: PilgrimAssembly {
 
-For contributors or curious folks. 
+  let childAssembly = ChildAssembly()
 
-* [[Contribution Guide|Contribution-Guide]]
+  override func makeBindings() {
+    super.makeBindings()
+    makeInjectable(knight, byType: Knight.self)
+    makeInjectable(holyGrailQuest, byType: Quest.self)
+    makeInjectable(holyGrailQuest, byKey: "damselQuest")
+    importBindings(childAssembly)
+  }
+
+  func knight() -> Knight {
+    weakShared(Knight(quest: damselInDistressQuest()))
+  }
+
+  /**
+   HolyGrailQuest is a struct that conforms to the Quest protocol.
+   */
+  func holyGrailQuest() -> Quest {
+    shared(HolyGrailQuest())
+  }
+
+  /**
+   Damsel's name is Bruce and the Knight is a lovely lass named Fiona. 
+   */
+  func damselInDistressQuest() -> Quest {
+    shared(DamselInDistressQuest())
+  }
+}
+```
+
+In the example above we can see: 
+
+* Functions that define architectural components. For example a `Knight` can fulfil a role when provided with a `Quest`. Each of these components has a lifecycle. 
+* `makeBindings` : We can obtain top-level build instances from the DI container using a property wrapper. This is described in the next step. Here we're providing the information on how to resolve - either by type, which is the default, or if necessary using keys. Note that you're binding the function that will emit the built instance, not the return value (so don't add brackets!). 
+
+## Inject Assembled Instances
+
+Now we can inject built instances into top-level classes using the `Assembled` property wrapper, as follows: 
+
+```swift
+class StoryViewController : UIViewController {
+
+    /**
+     The built instance is auto-injected from the QuestAssembly 
+    */
+    @Assembled var knight: Knight; 
+
+    private(set) var story: Story 
+  
+    init(story: Story) {
+      self.story = story
+    }
+}
+```
+
+The built instance is auto-injected from the QuestAssembly. That's it!
+
+### Notes
+
+* Use the assembly to define how components interact. For example a `Quest` is injected into a `Knight` - this happens within the assembly. 
+* Use the `Assembled` property decorator to obtain built instances for injection into top-level components - eg a view controller, in a UIKit app. 
+* Assemblies can be layered - I'll explain this concept in the User Guide. 
