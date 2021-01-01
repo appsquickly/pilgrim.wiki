@@ -87,3 +87,9 @@ The built instance is auto-injected from the QuestAssembly. That's it!
 * Use the assembly to define how components interact. For example a `Quest` is injected into a `Knight` - this happens within the assembly. 
 * Use the `Assembled` property decorator to obtain built instances for injection into top-level components - eg a view controller, in a UIKit app. 
 * Assemblies can be layered - I'll explain this concept in the User Guide. 
+
+## Sample App
+
+There's a [sample app](https://github.com/appsquickly/pilgrim-starter) here. 
+
+![Weather Report](https://github.com/appsquickly/pilgrim-starter/blob/main/Pilgrim%20Starter.gif)
