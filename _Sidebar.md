@@ -10,7 +10,7 @@ Get familiar with Pilgrim.
 
 * [Types of Injections](Types-of-Injections) 
 * [What can be Injected](What-can-be-Injected) 
-* [Auto Injection)(Auto-Injection-Property-Wrapper)
+* [Auto Injection](Auto-Injection-Property-Wrapper)
 * [[Scopes]] 
 
 # Advanced Topics
