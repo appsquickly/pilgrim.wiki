@@ -58,7 +58,7 @@ class QuestAssembly: PilgrimAssembly {
 In the example above we can see: 
 
 * Functions that define architectural components. For example a `Knight` can fulfil a role when provided with a `Quest`. Each of these components has a lifecycle. 
-* `makeBindings` : We can obtain top-level build instances from the DI container using a property wrapper. This is described in the next step. Here we're providing the information on how to resolve - either by type, which is the default, or if necessary using keys. Note that you're binding the function that will emit the built instance, not the return value (so don't add brackets!). 
+* `makeBindings` : We can obtain top-level build instances from the DI container using a property wrapper. This is described in the next step. 
 
 ## Inject Assembled Instances
 
@@ -84,12 +84,13 @@ The built instance is auto-injected from the QuestAssembly. That's it!
 
 ### Notes
 
+* In `makeBindings` we're providing the information on how to resolve - either by type, which is the default, or, say if you have more than one components conforming to the same protocol, you can use String keys. Note that you're binding the function that will emit the built instance, not the return value (so don't add brackets!). 
 * Use the assembly to define how components interact. For example a `Quest` is injected into a `Knight` - this happens within the assembly. 
 * Use the `Assembled` property decorator to obtain built instances for injection into top-level components - eg a view controller, in a UIKit app. 
 * Assemblies can be layered - I'll explain this concept in the User Guide. 
 
 ## Sample App
 
-There's a [sample app](https://github.com/appsquickly/pilgrim-starter) here. 
+Sometimes the easiest way is to see it in action. There's a [sample app](https://github.com/appsquickly/pilgrim-starter) here. 
 
 ![Weather Report](https://github.com/appsquickly/pilgrim-starter/blob/main/Pilgrim%20Starter.gif)
