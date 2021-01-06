@@ -111,3 +111,14 @@ We can obtain the assembly using:
 
 This is useful when using the assembly as a factory with [runtime-arguments](Types-of-Injections#injection-with-run-time-arguments).
 
+We can manually bind an assembly with a protocol. Say we create a `ViewCoordinator` protocol representing a factory that can emit view controllers: 
+
+```swift
+public class ApplicationAssembly: PilgrimAssembly, ViewCoordinator {
+
+    public override func makeBindings() {
+        makeInstanceInjectable(self, byType: ViewCoordinator.self)
+    }
+
+}
+```
