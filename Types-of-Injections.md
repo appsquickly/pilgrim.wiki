@@ -68,7 +68,7 @@ Also known as constructor injection. Here's how to do it:
   }
 ```
 
-Create a function that returns emits a scoped (`shared`, `weakShared`, `objectGraph` or `unShared`) instance. Initializer injections can be specified as arguments pointing to other items within the assembly, or in a [child assembly](). 
+Create a function that returns emits a scoped (`shared`, `weakShared`, `objectGraph` or `unShared`) instance. Initializer injections can be specified as arguments pointing to other items within the assembly, or in a [child assembly](Modularizing-Assemblies). 
 
 <br/>
 
@@ -89,6 +89,8 @@ func addCityViewController() -> AddCityViewController {
 
 Property injection is done in the configuration closure. In general favor initializer injection over property injection, since initializer injection allows emitting an immutable fully-configured and fail-fast class or struct. 
 
+## More on the Configuration Closure
+
 Besides performing injections in the configuration closure, a function can be invoked, for example to validate that the instance is in a required state. 
 
 <br/>
@@ -106,7 +108,7 @@ func userDetailsController(user: User) -> UserDetailsController
 }
 ```
 
-The factory pattern is a practice to create objects that mix static dependencies and parametrization. Factories also allow "hiding" dependencies of created objects, which the creator does not have to care about. Combined with <a href="#injecting-the-assembly">Injecting the Assembly</a> itself (optionally backed by a protocol) we can have our factories with Pilgrim "for free". 
+The factory pattern is a practice to create objects that mix static dependencies and parametrization. Factories also allow "hiding" dependencies of created objects, which the creator does not have to care about. Combined with <a href="#injecting-the-assembly">Injecting the Assembly</a> itself we can use Pilgrim as a factory for emitting built instances with a mixture of dependencies defined within the composition root and runtime parameters. 
 
 For example, we can obtain a UserDetailsViewController with both the static and runtime dependencies as follows:
 
