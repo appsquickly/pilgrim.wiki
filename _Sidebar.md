@@ -10,7 +10,7 @@ Get familiar with Pilgrim.
 
 * [Types of Injections](Types-of-Injections) 
 * [Configuration](Configuration) 
-* [@Assembled Property Wrapper](Property-Wrapper)
+* [@Assembled](Property-Wrapper)
 * [[Scopes]] 
 
 # Advanced Topics
