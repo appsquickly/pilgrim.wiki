@@ -18,8 +18,7 @@ Get familiar with Pilgrim.
 Become a Pilgrim expert. 
 
 * [[Modularizing Assemblies]] 
-* [[Unit Testing]]
-* [[Integration Testing]]
+* [[Unit & Integration Testing]]
 
 # Under the Hood
 
