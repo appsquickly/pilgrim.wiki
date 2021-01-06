@@ -9,8 +9,8 @@ Get started in two minutes.
 Get familiar with Pilgrim.
 
 * [Types of Injections](Types-of-Injections) 
-* [What can be Injected](What-can-be-Injected) 
-* [Auto Injection](Auto-Injection-Property-Wrapper)
+* [Configuration](Configuration) 
+* [@Assembled Property Wrapper](Property-Wrapper)
 * [[Scopes]] 
 
 # Advanced Topics
