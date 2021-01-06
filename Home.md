@@ -1,3 +1,5 @@
+_After completing the quick start, you may using the main track (see side-bar) starting with [Types of Injections](Types-of-Injections), as a reference._
+
 # Quick Start
 
 Here's how to get up and running with Pilgrim in two minutes. There are three steps. 
