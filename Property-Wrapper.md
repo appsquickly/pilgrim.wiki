@@ -109,5 +109,5 @@ We can obtain the assembly using:
 @Assembled var assembly: PilgrimAssembly
 ```
 
-This is useful when using the assembly as a factory with [runtime-arguments]()
+This is useful when using the assembly as a factory with [runtime-arguments](Types-of-Injections#injection-with-run-time-arguments).
 
