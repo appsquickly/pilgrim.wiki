@@ -134,7 +134,7 @@ func rootViewController() -> RootViewController {
 
 In the example above, the root view controller can use the assembly to build a child controller with a mixture of runtime and static dependencies. 
 
-⚠️ Another way to mix runtime and static dependencies is to use the [`@Assembled`](property-wrapper) property wrapper. 
+⚠️ Another way to mix runtime and static dependencies is to use the [[`@Assembled`]] property wrapper. 
 
 Optionally, the assembly can be backed by a protocol that represents the factory methods. 
 
