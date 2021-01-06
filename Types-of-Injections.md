@@ -124,7 +124,7 @@ func userDidLogin() {
 
 # Injecting the Assembly
 
-A pilgrim assembly can be injected itself. This is useful with <a href="#runtime-arguments">runtime arguments</a>, where the assembly acts as a factory. (Optionally, with [Binding](binding) the assembly can be backed by a protocol). 
+A pilgrim assembly can be injected itself. This is useful with <a href="#runtime-arguments">runtime arguments</a>, where the assembly acts as a factory.  
 
 ```swift 
 func rootViewController() -> RootViewController {
@@ -135,6 +135,8 @@ func rootViewController() -> RootViewController {
 In the example above, the root view controller can use the assembly to build a child controller with a mixture of runtime and static dependencies. 
 
 ⚠️ Another way to mix runtime and static dependencies is to use the [`@Assembled`](property-wrapper) property wrapper. 
+
+Optionally, the assembly can be backed by a protocol that represents the factory methods. 
 
 <br/> 
 
