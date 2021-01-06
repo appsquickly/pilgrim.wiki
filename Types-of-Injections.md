@@ -49,7 +49,7 @@ class QuestAssembly: PilgrimAssembly {
 
 # Initializer Injection
 
-_(Also known as constructor injection)_. 
+Also known as constructor injection. Here's how to do it: 
 
 ```swift
   func knight() -> Knight {
@@ -68,7 +68,7 @@ _(Also known as constructor injection)_.
   }
 ```
 
-Injections can be specified as arguments to an initializer that reference other items in the assembly.  
+Create a function that returns emits a scoped (`shared`, `weakShared`, `objectGraph` or `unShared`) instance. Initializer injections can be specified as arguments pointing to other items within the assembly, or in a [child assembly](). 
 
 <br/>
 
