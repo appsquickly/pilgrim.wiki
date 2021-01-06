@@ -44,7 +44,9 @@ func rootViewController() -> RootViewController {
 Indicates that a shared instance should be created as long as necessary. When your application's classes stop referencing this component it will be deallocated until needed again. 
 
 ```swift
-
+func knight() -> Knight {
+  weakShared(Knight(quest: damselInDistressQuest()))
+}
 ```
 
 ## unShared 
