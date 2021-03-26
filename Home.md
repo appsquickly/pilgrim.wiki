@@ -27,7 +27,7 @@ An assembly (also known as the [composition root](https://freecontent.manning.co
 ```swift
 class QuestAssembly: PilgrimAssembly {
 
-  let childAssembly = AssemblyHolder.shared(assembly: ChildAssembly.self)
+  let childAssembly = AssemblyHolder.shared(ChildAssembly.self)
 
   override func makeBindings() {
     super.makeBindings()
