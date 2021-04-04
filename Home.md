@@ -38,21 +38,21 @@ class QuestAssembly: PilgrimAssembly {
   }
 
   func knight() -> Knight {
-    weakShared(Knight(quest: damselInDistressQuest()))
+    weakShared{ Knight(quest: damselInDistressQuest()) }
   }
 
   /**
    HolyGrailQuest is a struct that conforms to the Quest protocol.
    */
   func holyGrailQuest() -> Quest {
-    shared(HolyGrailQuest())
+    shared{ HolyGrailQuest() }
   }
 
   /**
    Damsel's name is Bruce and the Knight is a lovely lass named Fiona. 
    */
   func damselInDistressQuest() -> Quest {
-    shared(DamselInDistressQuest())
+    shared { DamselInDistressQuest() }
   }
 }
 ```
